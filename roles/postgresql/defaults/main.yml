@@ -1,6 +1,6 @@
 ---
 # postgresql version (not really customizable)
-postgresql_version: 16
+postgresql_version: 17
 
 # postgresql bin directory (not really customizable)
 postgresql_bin_dir: /usr/lib/postgresql/{{ postgresql_version }}/bin

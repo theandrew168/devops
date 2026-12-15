@@ -10,3 +10,6 @@ lint:
 
 bloggulus:
 	ansible-playbook -i hosts -u derz --ask-become-pass bloggulus.yml
+
+sbsbx:
+	ansible-playbook -i hosts -u derz --ask-become-pass sbsbx.yml

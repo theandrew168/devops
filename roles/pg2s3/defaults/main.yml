@@ -1,6 +1,6 @@
 ---
 # postgresql client version
-pg2s3_postgresql_client_version: 16
+pg2s3_postgresql_client_version: 17
 
 # version to install
 pg2s3_version: latest

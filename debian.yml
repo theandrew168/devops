@@ -1,0 +1,7 @@
+---
+- hosts: debian
+  roles:
+    - server
+    - postgresql
+    - nodejs
+    - redis

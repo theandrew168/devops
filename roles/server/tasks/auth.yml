@@ -21,6 +21,8 @@
       value: "no"
     - name: ChallengeResponseAuthentication
       value: "no"
+    - name: KbdInteractiveAuthentication
+      value: "no"
   register: sshd_config
   become: true
   become_user: root
@@ -31,6 +33,13 @@
     state: reloaded
     daemon_reload: true
   when: sshd_config.changed
+  become: true
+  become_user: root
+
+- name: Install ufw
+  ansible.builtin.apt:
+    name: ufw
+    update_cache: true
   become: true
   become_user: root
 

@@ -3,7 +3,7 @@
   ansible.builtin.apt:
     name:
       - postgresql-{{ postgresql_version }}
-      - postgresql-contrib
+      - postgresql
       - postgresql-client-{{ postgresql_version }}
       - postgresql-client-common
       - python3-psycopg2
@@ -98,7 +98,7 @@
   ansible.builtin.group:
     name: dbuser
     state: present
-  when: postgresql_unix_domain_socket_only
+  when: postgresql_unix_domain_socket_only is truthy
   become: true
   become_user: root
 
@@ -107,7 +107,7 @@
     name: postgres
     groups: dbuser
     append: true
-  when: postgresql_unix_domain_socket_only
+  when: postgresql_unix_domain_socket_only is truthy
   become: true
   become_user: root
 
@@ -125,7 +125,7 @@
       value: "dbuser"
     - name: unix_socket_permissions
       value: "0770"
-  when: postgresql_unix_domain_socket_only
+  when: postgresql_unix_domain_socket_only is truthy
   notify: restart postgresql
   become: true
   become_user: root
@@ -150,7 +150,7 @@
 
       # "local" is for Unix domain socket connections only
       local   all             all                                     scram-sha-256
-  when: postgresql_unix_domain_socket_only
+  when: postgresql_unix_domain_socket_only is truthy
   notify: restart postgresql
   become: true
   become_user: root

@@ -1,5 +1,5 @@
 # server
-Ansible role for configuring and securing an [Ubuntu](https://ubuntu.com/) server
+Ansible role for configuring and securing a [Debian](https://www.debian.org/) server
 
 ## Configuration
 | Variable | Default | Description |
