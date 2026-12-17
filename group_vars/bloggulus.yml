@@ -16,9 +16,9 @@ postgres_exporter_database_password: !vault |
   66666234393034386263393339633338363361636433613336353431383132336339316639373630
   6562386338326536363535343133343038626163316461623430
 
-vtagent_remote_server_ip: 10.136.0.4
-vlagent_remote_server_ip: 10.136.0.4
-vmagent_remote_server_ip: 10.136.0.4
+vtagent_remote_server_ip: 10.136.0.3
+vlagent_remote_server_ip: 10.136.0.3
+vmagent_remote_server_ip: 10.136.0.3
 vmagent_scrape_config: |
   scrape_configs:
     - job_name: 'node_exporter'
