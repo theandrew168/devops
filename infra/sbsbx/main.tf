@@ -7,7 +7,7 @@ resource "digitalocean_volume" "sbsbx_data" {
 }
 
 resource "digitalocean_droplet" "sbsbx" {
-  image  = "ubuntu-24-04-x64"
+  image  = "debian-13-x64"
   name   = "sbsbx"
   region = "nyc1"
   size   = "s-1vcpu-1gb"

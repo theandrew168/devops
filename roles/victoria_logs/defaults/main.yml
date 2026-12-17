@@ -1,6 +1,6 @@
 ---
 # Version of victoria logs to install
-victoria_logs_version: v1.52.0
+victoria_logs_version: v1.56.0
 
 # Directory to hold victoria logs data
 # NOTE: don't use a mount point directly: use a subdir

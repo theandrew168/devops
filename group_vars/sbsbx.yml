@@ -1,6 +1,6 @@
 ---
 server_hostname: sbsbx
-server_internal_network_ip: 10.136.0.4
+server_internal_network_ip: 10.136.0.3
 server_internal_network_cidr: 10.136.0.0/16
 server_mounted_volumes:
   - /mnt/sbsbx_data
