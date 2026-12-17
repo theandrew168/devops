@@ -1,4 +1,0 @@
----
-server_hostname: debian
-server_internal_network_ip: 10.124.0.2
-server_internal_network_cidr: 10.124.0.0/20

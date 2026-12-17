@@ -6,17 +6,17 @@
   become: true
   become_user: root
 
-- name: Download Redis APT repo key
+- name: Download Redis apt repo key
   ansible.builtin.get_url:
-    url: https://packages.redis.io/gpg
-    dest: /etc/apt/keyrings/redis.asc
+    url: https://packages.redis.io/keys/deb
+    dest: /usr/share/keyrings/redis.gpg
     mode: "0644"
   become: true
   become_user: root
 
 - name: Setup redis apt repo
   ansible.builtin.apt_repository:
-    repo: "deb [signed-by=/etc/apt/keyrings/redis.asc] https://packages.redis.io/deb {{ ansible_facts['distribution_release'] }} main"
+    repo: "deb [signed-by=/usr/share/keyrings/redis.gpg] https://packages.redis.io/deb {{ ansible_facts['distribution_release'] }} main"
     filename: redis
     state: present
   become: true

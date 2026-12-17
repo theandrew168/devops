@@ -1,15 +1,15 @@
 ---
-- name: Download Grafana APT repo key
+- name: Download Grafana apt repo key
   ansible.builtin.get_url:
     url: https://apt.grafana.com/gpg.key
-    dest: /etc/apt/keyrings/grafana.asc
+    dest: /usr/share/keyrings/grafana.gpg
     mode: "0644"
   become: true
   become_user: root
 
 - name: Setup grafana apt repo
   ansible.builtin.apt_repository:
-    repo: deb [signed-by=/etc/apt/keyrings/grafana.asc] https://apt.grafana.com stable main
+    repo: deb [signed-by=/usr/share/keyrings/grafana.gpg] https://apt.grafana.com stable main
     filename: grafana
     state: present
   become: true
