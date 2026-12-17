@@ -1,6 +1,6 @@
 ---
 # Version of vmagent to install
-vmagent_version: v1.149.0
+vmagent_version: v1.158.0
 
 # IP address of the remote victoria_metrics server
 vmagent_remote_server_ip: ~
