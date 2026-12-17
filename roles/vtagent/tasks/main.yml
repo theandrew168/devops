@@ -16,12 +16,22 @@
   become: true
   become_user: root
 
+- name: Create versioned vtagent temporary directory
+  ansible.builtin.file:
+    path: "/tmp/vtagent-{{ vtagent_version }}"
+    state: directory
+    mode: "0755"
+    owner: root
+    group: root
+  become: true
+  become_user: root
+
 - name: Download and extract vtagent binary
   ansible.builtin.unarchive:
     remote_src: true
     src: "https://github.com/VictoriaMetrics/VictoriaTraces/releases/download/{{ vtagent_version }}/vtutils-linux-amd64-{{ vtagent_version }}.tar.gz"
-    dest: /tmp
-    creates: /tmp/vtagent-prod
+    dest: "/tmp/vtagent-{{ vtagent_version }}"
+    creates: "/tmp/vtagent-{{ vtagent_version }}/vtagent-prod"
     owner: root
     group: root
   become: true
@@ -30,7 +40,7 @@
 - name: Copy vtagent binary
   ansible.builtin.copy:
     remote_src: true
-    src: /tmp/vtagent-prod
+    src: "/tmp/vtagent-{{ vtagent_version }}/vtagent-prod"
     dest: /usr/local/bin/vtagent
     mode: "0700"
     owner: victoria

@@ -16,12 +16,22 @@
   become: true
   become_user: root
 
+- name: Create versioned vmagent temporary directory
+  ansible.builtin.file:
+    path: "/tmp/vmagent-{{ vmagent_version }}"
+    state: directory
+    mode: "0755"
+    owner: root
+    group: root
+  become: true
+  become_user: root
+
 - name: Download and extract vmagent binary
   ansible.builtin.unarchive:
     remote_src: true
     src: "https://github.com/VictoriaMetrics/VictoriaMetrics/releases/download/{{ vmagent_version }}/vmutils-linux-amd64-{{ vmagent_version }}.tar.gz"
-    dest: /tmp
-    creates: /tmp/vmagent-prod
+    dest: "/tmp/vmagent-{{ vmagent_version }}"
+    creates: "/tmp/vmagent-{{ vmagent_version }}/vmagent-prod"
     owner: root
     group: root
   become: true
@@ -30,7 +40,7 @@
 - name: Copy vmagent binary
   ansible.builtin.copy:
     remote_src: true
-    src: /tmp/vmagent-prod
+    src: "/tmp/vmagent-{{ vmagent_version }}/vmagent-prod"
     dest: /usr/local/bin/vmagent
     mode: "0700"
     owner: victoria

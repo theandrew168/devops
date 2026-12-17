@@ -16,12 +16,22 @@
   become: true
   become_user: root
 
+- name: Create versioned vlagent temporary directory
+  ansible.builtin.file:
+    path: "/tmp/vlagent-{{ vlagent_version }}"
+    state: directory
+    mode: "0755"
+    owner: root
+    group: root
+  become: true
+  become_user: root
+
 - name: Download and extract vlagent binary
   ansible.builtin.unarchive:
     remote_src: true
     src: "https://github.com/VictoriaMetrics/VictoriaLogs/releases/download/{{ vlagent_version }}/vlutils-linux-amd64-{{ vlagent_version }}.tar.gz"
-    dest: /tmp
-    creates: /tmp/vlagent-prod
+    dest: "/tmp/vlagent-{{ vlagent_version }}"
+    creates: "/tmp/vlagent-{{ vlagent_version }}/vlagent-prod"
     owner: root
     group: root
   become: true
@@ -30,7 +40,7 @@
 - name: Copy vlagent binary
   ansible.builtin.copy:
     remote_src: true
-    src: /tmp/vlagent-prod
+    src: "/tmp/vlagent-{{ vlagent_version }}/vlagent-prod"
     dest: /usr/local/bin/vlagent
     mode: "0700"
     owner: victoria
