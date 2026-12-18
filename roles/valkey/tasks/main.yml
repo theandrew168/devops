@@ -1,0 +1,41 @@
+---
+- name: Enable overcommit_memory in sysctl
+  ansible.posix.sysctl:
+    name: vm.overcommit_memory
+    value: 1
+  become: true
+  become_user: root
+
+- name: Install valkey
+  ansible.builtin.apt:
+    name: valkey-server
+    update_cache: true
+  become: true
+  become_user: root
+
+- name: Configure maxmemory
+  ansible.builtin.lineinfile:
+    path: "/etc/valkey/valkey.conf"
+    regexp: "^(# )?maxmemory "
+    line: "maxmemory {{ valkey_maxmemory }}"
+  notify: restart valkey
+  become: true
+  become_user: root
+
+- name: Configure maxmemory-policy
+  ansible.builtin.lineinfile:
+    path: "/etc/valkey/valkey.conf"
+    regexp: "^(# )?maxmemory-policy "
+    line: "maxmemory-policy {{ valkey_maxmemory_policy }}"
+  notify: restart valkey
+  become: true
+  become_user: root
+
+- name: Start and enable valkey
+  ansible.builtin.systemd_service:
+    name: valkey-server
+    state: started
+    enabled: true
+    daemon_reload: true
+  become: true
+  become_user: root

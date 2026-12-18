@@ -4,6 +4,7 @@
     - server
     - nodejs
     - postgresql
+    - valkey
     - pg2s3
     - mfd
     - mowhen

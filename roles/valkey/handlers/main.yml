@@ -1,8 +1,8 @@
 ---
 
-- name: restart redis
+- name: restart valkey
   ansible.builtin.systemd_service:
-    name: redis-server
+    name: valkey-server
     state: restarted
     daemon_reload: true
   become: true

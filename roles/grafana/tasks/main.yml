@@ -1,5 +1,5 @@
 ---
-- name: Download Grafana apt repo key
+- name: Download grafana apt repo key
   ansible.builtin.get_url:
     url: https://apt.grafana.com/gpg.key
     dest: /usr/share/keyrings/grafana.gpg
