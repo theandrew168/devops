@@ -115,53 +115,14 @@ ansible-playbook -i hosts -u <user> --ask-become-pass foobar.yml
 
 ## Upgrades
 
-### Ubuntu Server
+### Debian / PostgreSQL
 
-The process of performing a major Ubuntu Server upgrade in-place (22.04 to 24.04, for example) is fairly straightfoward.
-If the server uses a PostgreSQL database and [pg2s3](https://github.com/theandrew168/pg2s3) for backups, take a backup before upgrading:
+The process of performing a Debian server upgrade is fairly straightfoward.
+If the server uses a PostgreSQL database and [pg2s3](https://github.com/theandrew168/pg2s3) for backups, include the DB-related steps.
 
-```
-pg2s3 -conf /etc/pg2s3.conf backup
-```
-
-Then run the following commands:
-
-```
-apt update
-apt upgrade
-apt dist-upgrade
-do-release-upgrade
-```
-
-Afterward, I like to re-run the Ansible playbook for the server to ensure everything is configured correctly.
-
-### PostgreSQL
-
-Often, upgrading Ubuntu Server will include a newer version of PostgreSQL.
-Using this newer database version requires a few extra steps:
-
-```
-# stop pg2s3 while performing the upgrade
-systemctl stop pg2s3
-# stop the server's main app service (whichever one uses the DB)
-systemctl stop <service>
-# list available PG clusters (should be one old and one new)
-pg_lsclusters
-# stop ALL clusters
-pg_ctlcluster <verison> <name> stop
-# delete the existing database data
-rm -fr /mnt/<database_data_dir>/data
-# re-run the ansible automation to configure the latest version's cluster
-# if you want, you can comment out all but the "postgresql" role here
-ansible-playbook -i hosts -u <user> --ask-become-pass <service>.yml
-# restore the latest backup via pg2s3
-pg2s3 -conf /etc/pg2s3.conf restore
-# start the service
-systemctl start <service>
-# start pg2s3
-systemctl start pg2s3
-# drop the old database cluster
-pg_dropcluster <version> <name>
-# restart the server to ensure everything starts up correctly
-reboot
-```
+1. Take a fresh backup: `pg2s3 -conf /etc/pg2s3.conf backup`
+2. Shutdown the server: `poweroff`
+3. Change the "image" in Terraform
+4. Plan and apply the Terraform
+5. Re-run the Ansible playbook to configure the server
+6. Restore the backup: `pg2s3 -conf /etc/pg2s3.conf restore`

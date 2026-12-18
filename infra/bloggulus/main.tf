@@ -13,7 +13,7 @@ resource "digitalocean_volume" "bloggulus_db" {
 }
 
 resource "digitalocean_droplet" "bloggulus" {
-  image    = "ubuntu-24-04-x64"
+  image    = "debian-13-x64"
   name     = "bloggulus"
   region   = "nyc1"
   size     = "s-1vcpu-1gb"

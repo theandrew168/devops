@@ -46,7 +46,7 @@ vmagent_scrape_config: |
             app: bloggulus
             name: caddy
 
-postgresql_data_dir: /mnt/bloggulus_db/data
+postgresql_data_dir: /mnt/bloggulus_db/17
 postgresql_unix_domain_socket_only: true
 
 postgresql_users:
@@ -77,7 +77,7 @@ postgresql_databases:
   - name: bloggulus
     owner: bloggulus
 
-# DB Version: 14
+# DB Version: 17
 # OS Type: linux
 # DB Type: web
 # Total Memory (RAM): 1 GB
@@ -96,7 +96,7 @@ postgresql_tuning_parameters:
   - name: checkpoint_completion_target
     value: "0.9"
   - name: wal_buffers
-    value: "7864kB"
+    value: "8MB"
   - name: default_statistics_target
     value: "100"
   - name: random_page_cost
@@ -104,7 +104,7 @@ postgresql_tuning_parameters:
   - name: effective_io_concurrency
     value: "300"
   - name: work_mem
-    value: "655kB"
+    value: "4MB"
   - name: min_wal_size
     value: "1GB"
   - name: max_wal_size
