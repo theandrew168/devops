@@ -18,7 +18,7 @@ resource "digitalocean_volume" "mowhen_db" {
 }
 
 resource "digitalocean_droplet" "mowhen" {
-  image    = "ubuntu-24-04-x64"
+  image    = "debian-13-x64"
   name     = "mowhen"
   region   = "nyc1"
   size     = "s-1vcpu-1gb"

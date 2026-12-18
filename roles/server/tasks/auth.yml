@@ -65,17 +65,32 @@
     groups: sudo
     shell: /bin/bash
     create_home: true
-    password: ""
-    update_password: on_create
   register: admin_users
   with_items: "{{ server_admin_users }}"
   no_log: true
   become: true
   become_user: root
 
-- name: Expire admin user passwords
+# Passwords are used by sudo, but never by SSH. Initialize the password only
+# when the account is first created; never pass a password to user afterward.
+- name: Remove initial admin user password
   ansible.builtin.command:
-    cmd: passwd -e {{ item.name }}
+    argv:
+      - passwd
+      - --delete
+      - "{{ item.item.name }}"
+  when: item.changed
+  with_items: "{{ admin_users.results }}"
+  no_log: true
+  become: true
+  become_user: root
+
+- name: Expire initial admin user password
+  ansible.builtin.command:
+    argv:
+      - passwd
+      - --expire
+      - "{{ item.item.name }}"
   when: item.changed
   with_items: "{{ admin_users.results }}"
   no_log: true

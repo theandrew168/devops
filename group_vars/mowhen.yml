@@ -46,7 +46,7 @@ vmagent_scrape_config: |
             app: mowhen
             name: caddy
 
-postgresql_data_dir: /mnt/mowhen_db/16
+postgresql_data_dir: /mnt/mowhen_db/17
 postgresql_unix_domain_socket_only: true
 
 postgresql_users:
@@ -77,7 +77,7 @@ postgresql_databases:
   - name: mowhen
     owner: mowhen
 
-# DB Version: 16
+# DB Version: 17
 # OS Type: linux
 # DB Type: web
 # Total Memory (RAM): 1 GB
